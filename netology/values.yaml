@@ -1,0 +1,13 @@
+namespace: app
+app: main
+name: netology-deployment
+image:
+  namenginx: nginx
+  namenetworkmultitool: network-multitool
+  imagenetworkmultitool: wbitt/network-multitool
+  networkmultitool:
+    port: " 8080 "
+repl : 3  
+svc:
+  nginxsvc: nginx-svc
+  port: 80

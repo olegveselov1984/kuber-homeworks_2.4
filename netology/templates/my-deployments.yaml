@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Chart.Name }}
+  labels:
+    app: {{ .Values.app }}
+spec:
+  replicas: {{ .Values.repl }}
+  selector:
+    matchLabels:
+      app: {{ .Values.app }}
+  template:
+    metadata:
+      labels:
+        app: {{ .Values.app }}
+    spec:
+      containers:
+      - name: {{ .Values.image.namenginx }} 
+        image: {{ .Values.image.namenginx }}:latest
+      - name: {{ .Values.image.namenetworkmultitool }}  
+        image: {{ .Values.image.imagenetworkmultitool }}
+        env:
+          - name: HTTP_PORT
+            value: "{{.Values.image.networkmultitool.port}}"
